@@ -2,7 +2,7 @@
 
 A sample Android app with 1:1 and group calls that ring on the other phone in every app state: in the foreground,
 in the background, on the lock screen, and after the app was swiped away. The caller places and ends the call with
-the **Calls SDK 5.1**. The callee's phone rings through Firebase Cloud Messaging and the **Push Notifications SDK
+the **Calls SDK 5.2**. The callee's phone rings through Firebase Cloud Messaging and the **Push Notifications SDK
 2.0**, which prepares the session while it rings so the call connects as soon as it is answered.
 
 This README is also the integration guide for the Push Notifications SDK 2.0 on Android: [Add ringing to your
@@ -144,7 +144,7 @@ android {
 
 dependencies {
     // Calls: initiateCall / endCall, sessions and call logs
-    implementation("com.cometchat:calls-sdk-android:5.1.0")
+    implementation("com.cometchat:calls-sdk-android:5.2.0")
     // Push token registration and CometChat push parsing
     implementation("com.cometchat:push-notifications-android:2.0.0")
     // Ringing: the incoming-call notification and screen, answer and decline
@@ -173,7 +173,7 @@ The SDKs merge most of what ringing needs into your app's manifest:
 
 | From | Merged for you |
 |---|---|
-| Calls SDK 5.1.0 | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CAMERA`, `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, `BLUETOOTH`, `WAKE_LOCK`, `MANAGE_OWN_CALLS`, `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CAMERA`, `FOREGROUND_SERVICE_MICROPHONE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` |
+| Calls SDK 5.2.0 | `INTERNET`, `ACCESS_NETWORK_STATE`, `ACCESS_WIFI_STATE`, `CAMERA`, `RECORD_AUDIO`, `MODIFY_AUDIO_SETTINGS`, `BLUETOOTH`, `WAKE_LOCK`, `MANAGE_OWN_CALLS`, `POST_NOTIFICATIONS`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_CAMERA`, `FOREGROUND_SERVICE_MICROPHONE`, `FOREGROUND_SERVICE_MEDIA_PLAYBACK` |
 | `push-notifications-android` | `INTERNET`, `ACCESS_NETWORK_STATE`, `WAKE_LOCK`, and its internal notification receivers |
 | `push-notifications-calls-android` | `POST_NOTIFICATIONS`, `USE_FULL_SCREEN_INTENT`, `VIBRATE`, `WAKE_LOCK`, `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_PHONE_CALL`; the SDK's own incoming-call screen, the answer activity that asks for the microphone, the decline receiver, and the foreground service that keeps the process alive from the ring until your call screen joins |
 
@@ -835,7 +835,7 @@ The skills in the repository's [`skills/`](../../skills) folder cover this app. 
 and try:
 
 ```text
-Using the skills in skills/, build an Android app with the CometChat Calls SDK 5.1 and the Push Notifications
+Using the skills in skills/, build an Android app with the CometChat Calls SDK 5.2 and the Push Notifications
 SDK 2.0 that rings 1:1 and group calls. Configure the push SDK in Application.onCreate in AUTO call mode with my
 FCM provider ID, register the push token after login and unregister it before logout. Place calls with
 CometChatCalls.initiateCall (receiverType user or group), show "Calling… / Ringing…" until onParticipantJoined,

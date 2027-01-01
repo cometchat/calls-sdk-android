@@ -46,7 +46,7 @@ In app-level `build.gradle.kts`:
 ```kotlin
 dependencies {
     // CometChat Calls SDK v5
-    implementation("com.cometchat:calls-sdk-android:5.1.0")
+    implementation("com.cometchat:calls-sdk-android:5.2.0")
 
     // If using ringing, also add the Push Notifications SDK and FCM (see the ringing-integration skill):
     // implementation("com.cometchat:push-notifications-android:2.0.0")

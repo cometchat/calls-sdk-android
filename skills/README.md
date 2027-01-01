@@ -20,7 +20,7 @@ cp -r skills/ /path/to/your/project/skills/
 |-------|-------------|
 | `setup` | SDK dependencies, Cloudsmith maven, CallAppSettings, init, permissions, Jetifier |
 | `join-session` | CometChatCalls.joinSession, SessionSettingsBuilder, voice vs video |
-| `ringing-integration` | Calls SDK 5.1 `initiateCall` / `endCall` + Push Notifications SDK 2.0: 1:1 and group ringing, incoming calls in every app state, push tokens |
+| `ringing-integration` | Calls SDK 5.2 `initiateCall` / `endCall` + Push Notifications SDK 2.0: 1:1 and group ringing, incoming calls in every app state, push tokens |
 | `session-settings` | All SessionSettingsBuilder options: layouts, session type, audio mode, hide buttons |
 | `event-listeners` | SessionStatus, Participant, Media, ButtonClick, Layout listeners |
 | `call-logs` | CallLogRequest, fetching and displaying call history |
@@ -52,7 +52,7 @@ Each skill has a `description` field in its YAML frontmatter that lists trigger 
 
 ## Compatibility
 
-- CometChat Calls SDK v5 (5.1.0+)
+- CometChat Calls SDK v5 (5.2.0+)
 - CometChat Push Notifications SDK 2.0 — rings incoming calls (`ringing-integration`)
 - CometChat Chat SDK v4 — user and group lists in the samples (not part of the call flow)
 - Kotlin, Java 17

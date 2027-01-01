@@ -18,7 +18,7 @@ The parts that do not change in this path:
 - **Push tokens** are registered by the Push SDK: `CometChatPushNotifications.registerToken()` after login,
   `handleTokenRefresh()` from FCM, `unregisterToken()` before logout (`ringing-integration` §2). Never register
   tokens through the Chat SDK.
-- **Signalling** is the Calls SDK 5.1: the caller rings with `CometChatCalls.initiateCall` and withdraws with
+- **Signalling** is the Calls SDK 5.2: the caller rings with `CometChatCalls.initiateCall` and withdraws with
   `endCall` (`ringing-integration` §4–6). The callee answers by joining the session and declines with
   `CometChatCalls.endCall(sessionId, Constants.CALL_STATUS_REJECTED, …)`. There is no `CometChat.initiateCall`,
   `acceptCall`, `rejectCall` or `CometChat.CallListener` in this flow.
@@ -35,8 +35,8 @@ is unavailable the app posts the same notification itself.
 
 ## Prerequisites
 
-- Calls SDK 5.1 + Push Notifications SDK 2.0, as in `ringing-integration`:
-  `com.cometchat:calls-sdk-android:5.1.0`, `com.cometchat:push-notifications-android:2.0.0`,
+- Calls SDK 5.2 + Push Notifications SDK 2.0, as in `ringing-integration`:
+  `com.cometchat:calls-sdk-android:5.2.0`, `com.cometchat:push-notifications-android:2.0.0`,
   `com.cometchat:push-notifications-calls-android:2.0.0`. The Chat SDK is not needed for calls
 - Firebase Cloud Messaging (FCM) configured with the `com.google.gms.google-services` plugin
 - An FCM push provider on the dashboard (Notifications → Push) and its provider ID

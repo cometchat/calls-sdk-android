@@ -68,7 +68,7 @@ dependencies {
     implementation("com.cometchat:chat-sdk-android:4.2.0")
 
     // CometChat Calls SDK: initiateCall / endCall, sessions and call logs
-    implementation("com.cometchat:calls-sdk-android:5.1.0")
+    implementation("com.cometchat:calls-sdk-android:5.2.0")
 
     // Push Notifications SDK: rings incoming calls delivered through FCM, in every app state
     implementation("com.cometchat:push-notifications-android:$pushSdkVersion")

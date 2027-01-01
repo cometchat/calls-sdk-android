@@ -1,10 +1,10 @@
 ---
 name: ringing-integration
-description: Implement 1:1 and group ringing with the Calls SDK 5.1 (initiateCall / endCall, prepared sessions) and the Push Notifications SDK 2.0 (FCM push, full-screen incoming call, answer/decline in every app state). Use when adding outgoing or incoming call screens, ringing a user or a group, cancelling, detecting declines, registering push tokens, or presenting an answered call. Triggers on "ringing", "incoming call", "outgoing call", "initiateCall", "endCall", "group call", "call back", "push notification call", "killed state", "not ringing".
+description: Implement 1:1 and group ringing with the Calls SDK 5.2 (initiateCall / endCall, prepared sessions) and the Push Notifications SDK 2.0 (FCM push, full-screen incoming call, answer/decline in every app state). Use when adding outgoing or incoming call screens, ringing a user or a group, cancelling, detecting declines, registering push tokens, or presenting an answered call. Triggers on "ringing", "incoming call", "outgoing call", "initiateCall", "endCall", "group call", "call back", "push notification call", "killed state", "not ringing".
 inclusion: manual
 ---
 
-# CometChat Calls SDK v5.1 — Ringing
+# CometChat Calls SDK v5.2 — Ringing
 
 ## Overview
 
@@ -12,7 +12,7 @@ Ringing is split between two SDKs:
 
 | Side | SDK | What it does |
 |---|---|---|
-| Caller | Calls SDK 5.1 | `initiateCall` creates the call, rings the receiver and **prepares the session** while it rings; `endCall` withdraws it |
+| Caller | Calls SDK 5.2 | `initiateCall` creates the call, rings the receiver and **prepares the session** while it rings; `endCall` withdraws it |
 | Callee | Push Notifications SDK 2.0 (`push-notifications-calls-android`) | Receives the FCM push, shows the ringing notification and a full-screen incoming-call screen, prepares the session, answers or declines. The app only shows its call screen |
 
 The Chat SDK is not part of the call flow. The sample still uses it for the user and group lists.
@@ -22,7 +22,7 @@ There is no `CometChat.initiateCall` / `acceptCall` / `rejectCall` / `CometChat.
 ## Prerequisites
 
 ```kotlin
-implementation("com.cometchat:calls-sdk-android:5.1.0")
+implementation("com.cometchat:calls-sdk-android:5.2.0")
 implementation("com.cometchat:push-notifications-android:2.0.0")
 implementation("com.cometchat:push-notifications-calls-android:2.0.0")
 implementation("com.google.firebase:firebase-messaging:24.1.0")
@@ -171,7 +171,7 @@ CometChatCalls.joinSession(sessionId, CallSettings.make(name, isVideo, !isGroup)
     })
 ```
 
-The Calls SDK 5.1 manifest does not declare `CometChatOngoingCallService` (it does merge the `FOREGROUND_SERVICE_CAMERA`, `_MICROPHONE` and `_MEDIA_PLAYBACK` permissions). Declare the service in your app's manifest, as the sample does:
+The Calls SDK 5.2 manifest does not declare `CometChatOngoingCallService` (it does merge the `FOREGROUND_SERVICE_CAMERA`, `_MICROPHONE` and `_MEDIA_PLAYBACK` permissions). Declare the service in your app's manifest, as the sample does:
 
 ```xml
 <!-- Keeps a joined call alive in the background with an ongoing-call notification. The Calls

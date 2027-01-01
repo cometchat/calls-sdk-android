@@ -9,7 +9,7 @@ Load the relevant skill based on the task:
 ### Core
 - `skills/setup/SKILL.md` — SDK dependencies, Cloudsmith maven, CallAppSettings, init, permissions, Jetifier
 - `skills/join-session/SKILL.md` — CometChatCalls.joinSession, SessionSettingsBuilder, voice vs video
-- `skills/ringing-integration/SKILL.md` — Calls SDK 5.1 initiateCall / endCall + Push Notifications SDK 2.0: 1:1 and group ringing, incoming calls in every app state
+- `skills/ringing-integration/SKILL.md` — Calls SDK 5.2 initiateCall / endCall + Push Notifications SDK 2.0: 1:1 and group ringing, incoming calls in every app state
 - `skills/session-settings/SKILL.md` — All SessionSettingsBuilder options: layouts, session type, audio mode, hide buttons
 - `skills/event-listeners/SKILL.md` — SessionStatus, Participant, Media, ButtonClick, Layout listeners
 - `skills/call-logs/SKILL.md` — CallLogRequest, fetching and displaying call history

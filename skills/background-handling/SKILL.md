@@ -41,7 +41,7 @@ import com.cometchat.calls.listeners.ButtonClickListener
 <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 ```
 
-Declare the service too. The Calls SDK 5.1 manifest does not declare `CometChatOngoingCallService`:
+Declare the service too. The Calls SDK 5.2 manifest does not declare `CometChatOngoingCallService`:
 
 ```xml
 <!-- Keeps a joined call alive in the background with an ongoing-call notification. The Calls
@@ -89,7 +89,7 @@ callSession.addButtonClickListener(this, object : ButtonClickListener() {
 
 ### 4. Handle Remote Call End
 
-The Calls SDK 5.1 reports the far side ending the call on the session itself; no Chat SDK listener is involved.
+The Calls SDK 5.2 reports the far side ending the call on the session itself; no Chat SDK listener is involved.
 Build a 1:1 call with `setPeerCall(true)` (on both sides) and it ends for both when either leaves: the side that
 stayed gets `onConnectionClosed` (or `onSessionLeft`), which the listener from step 2 already handles. A group call
 (`setPeerCall(false)`) carries on for whoever is left.
